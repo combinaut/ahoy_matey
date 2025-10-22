@@ -49,8 +49,8 @@ function canTrackNow() {
 
 // cookies
 
-function setCookie(name, value, ttl) {
-  Cookies.set(name, value, ttl, config.cookieDomain || config.domain);
+function setCookie(name, value, ttl, path) {
+  Cookies.set(name, value, ttl, config.cookieDomain || config.domain, path);
 }
 
 function getCookie(name) {
@@ -122,7 +122,7 @@ function generateId() {
 
 function saveEventQueue() {
   if (canStringify) {
-    setCookie("ahoy_events", JSON.stringify(eventQueue), 1);
+    setCookie("ahoy_events", JSON.stringify(eventQueue), 1, "/ahoy");
   }
 }
 
